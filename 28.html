@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fetch API Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .post {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .post h3 {
+            margin: 0 0 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>API Data Display</h1>
+    <div id="data-container">Loading data...</div>
+
+    <script>
+        const container = document.getElementById('data-container');
+
+        fetch('https://jsonplaceholder.typicode.com/posts') // test API
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(posts => {
+                container.innerHTML = ''; // clear loading text
+
+                posts.forEach(post => {
+                    const div = document.createElement('div');
+                    div.className = 'post';
+                    div.innerHTML = `
+                        <h3>${post.title}</h3>
+                        <p>${post.body}</p>
+                    `;
+                    container.appendChild(div);
+                });
+            })
+            .catch(error => {
+                container.innerHTML = 'Error loading data.';
+                console.error('Error fetching data:', error);
+            });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Mini Tasks</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        section {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .box {
+            width: 100px;
+            height: 100px;
+            background: #ddd;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1 Change background color -->
+    <section>
+        <h3>Change Background Color</h3>
+        <button onclick="document.body.style.background='lightblue'">Change Color</button>
+    </section>
+
+    <!-- 2 Alert message -->
+    <section>
+        <h3>Welcome Alert</h3>
+        <button onclick="alert('Welcome to JavaScript!')">Click</button>
+    </section>
+
+    <!-- 3 Display name in div -->
+    <section>
+        <h3>Display Name</h3>
+        <div id="nameDiv"></div>
+        <button onclick="nameDiv.innerHTML='Muhammad Muhtasham'">Show Name</button>
+    </section>
+
+    <!-- 4 Counter -->
+    <section>
+        <h3>Counter</h3>
+        <p id="count">0</p>
+        <button onclick="count.innerHTML=+count.innerHTML+1">+</button>
+    </section>
+
+    <!-- 5 Toggle paragraph -->
+    <section>
+        <h3>Show / Hide</h3>
+        <p id="para">Hello World</p>
+        <button onclick="para.style.display = para.style.display==='none'?'block':'none'">Toggle</button>
+    </section>
+
+    <!-- 6 Date & Time -->
+    <section>
+        <h3>Date & Time</h3>
+        <p id="dt"></p>
+        <button onclick="dt.innerHTML=new Date()">Show</button>
+    </section>
+
+    <!-- 7 Greeting by time -->
+    <section>
+        <h3>Greeting</h3>
+        <p id="greet"></p>
+        <button onclick="{
+let h=new Date().getHours();
+greet.innerHTML = h<12?'Good Morning':h<18?'Good Afternoon':'Good Evening';
+}">Greet</button>
+    </section>
+
+    <!-- 8 Font size -->
+    <section>
+        <h3>Font Size</h3>
+        <p id="text">Resize me</p>
+        <button onclick="text.style.fontSize='30px'">+</button>
+        <button onclick="text.style.fontSize='16px'">-</button>
+    </section>
+
+    <!-- 9 Dynamic list -->
+    <section>
+        <h3>Dynamic List</h3>
+        <ul id="list"></ul>
+        <button onclick="list.innerHTML+='<li>Item</li>'">Add</button>
+    </section>
+
+    <!-- 10 Change heading -->
+    <section>
+        <h3 id="head">Old Heading</h3>
+        <button onclick="head.innerHTML='New Heading'">Change</button>
+    </section>
+
+    <!-- 11 Checkbox message -->
+    <section>
+        <h3>Checkbox</h3>
+        <input type="checkbox" onchange="msg.style.display=this.checked?'block':'none'"> Show
+        <p id="msg" style="display:none">Hidden Message</p>
+    </section>
+
+    <!-- 12 Random color box -->
+    <section>
+        <h3>Random Color Box</h3>
+        <div class="box" id="box" onclick="box.style.background='#'+Math.random().toString(16).slice(2,8)"></div>
+    </section>
+
+    <!-- 13 Click count -->
+    <section>
+        <h3>Click Count</h3>
+        <p id="c">0</p>
+        <button onclick="c.innerHTML++">Click</button>
+    </section>
+
+    <!-- 14 Ask name -->
+    <section>
+        <h3>Hello User</h3>
+        <button onclick="alert('Hello '+prompt('Enter name'))">Ask</button>
+    </section>
+
+    <!-- 15 Toggle image -->
+    <section>
+        <h3>Toggle Image</h3>
+        <img id="img" src="https://via.placeholder.com/100">
+        <button
+            onclick="img.src = img.src.includes('100')?'https://via.placeholder.com/150':'https://via.placeholder.com/100'">Toggle</button>
+    </section>
+
+    <!-- 16 Input display -->
+    <section>
+        <h3>Display Input</h3>
+        <input id="inp" oninput="out.innerHTML=this.value">
+        <p id="out"></p>
+    </section>
+
+    <!-- 17 Hover image size -->
+    <section>
+        <h3>Hover Image</h3>
+        <img src="https://via.placeholder.com/100" onmouseover="this.style.width='150px'"
+            onmouseout="this.style.width='100px'">
+    </section>
+
+    <!-- 18 Hobbies -->
+    <section>
+        <h3>Hobbies</h3>
+        <button onclick="alert(['Reading','Coding','Sports'].join(', '))">Show</button>
+    </section>
+
+    <!-- 19 Name length -->
+    <section>
+        <h3>Name Length</h3>
+        <input id="n" oninput="len.innerHTML=this.value.length">
+        <p id="len"></p>
+    </section>
+
+    <!-- 20 Add numbers -->
+    <section>
+        <h3>Add Numbers</h3>
+        <input id="a"> <input id="b">
+        <button onclick="res.innerHTML=+a.value + +b.value">Add</button>
+        <p id="res"></p>
+    </section>
+
+    <!-- 21 Disable button -->
+    <section>
+        <button onclick="this.disabled=true">Click Once</button>
+    </section>
+
+    <!-- 22 Border color -->
+    <section>
+        <div class="box" id="bd"></div>
+        <button onclick="bd.style.border='3px solid red'">Change</button>
+    </section>
+
+    <!-- 23 Rotate -->
+    <section>
+        <h3 id="smile">😊</h3>
+        <button onclick="smile.style.transform='rotate(360deg)'">Rotate</button>
+    </section>
+
+    <!-- 24 Year -->
+    <footer>
+        <p id="year"></p>
+        <script>
+            // Ensure inline handlers can reference elements by id without linter/runtime errors
+            (function() {
+                const ids = ['nameDiv','count','para','dt','greet','text','list','head','msg','box','c','img','out','inp','n','len','a','b','res','bd','smile','year'];
+                ids.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) window[id] = el;
+                });
+            })();
+        </script>
+        <script>year.innerHTML = new Date().getFullYear()</script>
+    </footer>
+
+</body>
+
+</html>

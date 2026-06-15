@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            transition: background-color 0.5s ease;
+        }
+        #btn{
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body>
+    <button id="btn">CLICK ON ME</button>
+    <div id="InsideName"></div>
+</body>
+<script>
+    const btn= document.getElementById('btn');
+    btn.addEventListener('click',function(){
+         const name=document.getElementById('InsideName');
+         name.innerHTML="IBRAR AHMED";
+
+       
+    });
+
+    
+</script>
+</html>

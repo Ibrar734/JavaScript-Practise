@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset=utf-8 />
+<title>JS DOM paragraph style</title>
+</head> 
+<body>
+<p id ='text'>JavaScript Exercises - w3resource</p> 
+<div>
+<button id="jsstyle"
+onclick="js_style()">Style</button>
+</div>
+</body>
+</html>
+<script>
+    // Function declaration for js_style
+
+
+function js_style(){
+    document.getElementById("text").style.fontSize="20px";
+    document.getElementById("text").style.color="red";
+    document.getElementById("text").style.fontFamily="Arial";
+    //document.getElementById("text").style.border = "2px solid black";
+//document.getElementById("text").style.borderRadius = "10px";
+//document.getElementById("text").style.boxShadow = "2px 2px 10px gray";
+document.getElementById("text").style.cursor = "pointer";
+document.getElementById("text").style.width = "300px";
+document.getElementById("text").style.height = "100px";
+document.getElementById("text").style.padding = "10px";
+document.getElementById("text").style.margin = "20px";
+
+
+}
+</script>

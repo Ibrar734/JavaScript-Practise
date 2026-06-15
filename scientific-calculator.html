@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <link rel="stylesheet" href="scientific-calculator.css">
+</head>
+
+<body>
+    <div class="container">
+
+
+        <div class="input-filed">
+            <input type="text" id="display-number">
+        </div>
+        <div class="calculator-btns">
+            <button onclick="addValue('1')">1</button>
+            <button onclick="addValue('2')">2</button>
+            <button onclick="addValue('3')">3</button>
+            <button onclick="addValue('4')">4</button>
+            <button onclick="addValue('5')">5</button>
+            <button onclick="addValue('6')">6</button>
+            <button onclick="addValue('7')">7</button>
+            <button onclick="addValue('8')">8</button>
+            <button onclick="addValue('9')">9</button>
+            <button onclick="addValue('0')">0</button>
+            <button onclick="clearDisplay()">C</button>
+            <button onclick="deleteLast()">❎</button>
+            <button onclick="addValue('*')">*</button>
+            <button onclick="addValue('+')">+</button>
+            <button onclick="addValue('-')">-</button>
+            <button onclick="addValue('/')">/</button>
+            <button onclick="addValue('!')">!</button>
+            <button onclick="addValue('.')">.</button>
+            <button onclick="addValue(',')">,</button>
+            <button onclick="addValue('%')">%</button>
+            <button onclick="addValue('cos(')">cos</button>
+            <button onclick="addValue('sin(')">sin</button>
+            <button onclick="addValue('tan(')">tan</button>
+            <button onclick="addValue('e')">e</button>
+            <button onclick="addValue('pi')">pi</button>
+            <button onclick="addValue('^')">^</button>
+            <button onclick="addValue('(')">(</button>
+            <button onclick="addValue(')')">)</button>
+            <button onclick="addValue('log(')">log(</button>
+            <button onclick="addValue('sqrt(')">sqrt(</button>
+            <button onclick="addValue('log2(')">log2(</button>
+            <button onclick="addValue('log10(')">log10(</button>
+            <button onclick="addValue('I2e')">I2e</button>
+            <button onclick="addValue('I10e')">I10e</button>
+            <button onclick="addValue('exp(')">exp(</button>
+            <button onclick="calculate()">=</button>
+        </div>
+
+
+    </div>
+    <script>
+        let display = document.getElementById('display-number');
+        function addValue(value) {
+            if(display.value === "Enter Number") {
+                display.value = value;
+            }
+            else{
+            display.value += value;
+        }
+    }
+        function clearDisplay() {
+            display.value = '';
+        }
+        function deleteLast() {
+            display.value = display.value.slice(0, -1);
+        }
+
+        function calculate() {
+
+            let result = display.value;
+            let lastChar = result[result.length - 1];
+            let operators = ["+", "-", "*", "/"];
+
+            if (operators.includes(lastChar)) {
+
+                display.value = "Enter Number";
+
+            }
+
+            else {
+
+                result = result.replace("sin(", "Math.sin(");
+                result = result.replace("cos(", "Math.cos(");
+                result = result.replace("tan(", "Math.tan(");
+                result = result.replace("sqrt(", "Math.sqrt(");
+                result = result.replace("log(", "Math.log(");
+                result = result.replace("log2(", "Math.log2(");
+                result = result.replace("log10(", "Math.log10(");
+                result = result.replace("e", "Math.E");
+                result = result.replace("pi", "Math.PI");
+                result = result.replace("I2e", "Math.LN2");
+                result = result.replace("I10e", "Math.LN10");
+                result = result.replace("exp(", "Math.exp(");
+
+
+                display.value = eval(result);
+
+            }
+
+        }
+
+
+    </script>
+</body>
+
+</html>

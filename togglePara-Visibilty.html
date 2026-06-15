@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #toggleBtn{
+        
+        padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+    }
+</style>
+<body>
+    
+    <p id="para">This is a paragraph that can be toggled.</p>
+    <button id ="toggleBtn">Toggle Paragraph Visibility</button>
+     <script>
+        const ToggleBTN = document.getElementById('toggleBtn');
+        const para = document.getElementById('para');
+
+        ToggleBTN.addEventListener('click', function(){
+            if(para.style.display === 'none'){
+                para.style.display = 'block';
+            }
+            else{
+                para.style.display = 'none';
+            }
+
+        });
+
+     </script>
+</body>
+</html>

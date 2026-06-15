@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Promise Example</title>
+</head>
+<body>
+    <h2>Promise Example</h2>
+    <p id="output">Waiting for promise...</p>
+
+    <script>
+        // Create a Promise that resolves after 1 second
+        const aPromise = new Promise((resolve, reject) => {
+            setTimeout(() => {
+                //resolve("Operation successful!");
+                // You can test rejection by using:
+                 reject("Operation failed!");
+            }, 1000);
+        });
+
+        // Access the output element
+        const output = document.getElementById('output');
+
+        // Handle the Promise using .then()
+        aPromise
+            .then(message => {
+                output.textContent = message; // Display resolved message
+            })
+            .catch(error => {
+                output.textContent = "Error: " + error; // Display if rejected
+            });
+    </script>
+</body>
+</html>

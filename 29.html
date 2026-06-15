@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PUT Example</title>
+</head>
+<body>
+    <h2>Check console for update result</h2>
+
+    <script>
+        fetch('https://jsonplaceholder.typicode.com/users/1', {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                name: 'John Smith',
+                email: 'john@example.com'
+            })
+        })
+        .then(response => response.json())
+        .then(data => console.log('Updated user:', data))
+        .catch(error => console.error('Error updating user:', error));
+    </script>
+</body>
+</html>

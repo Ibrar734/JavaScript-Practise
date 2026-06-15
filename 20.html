@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: #212121; color: white;">
+    <ul class="Language">
+        <li>JavaScript</li>
+    </ul>
+</body>
+<script>
+    //create method1
+    function addLanguage(langName) {
+        const li = document.createElement("li");
+        li.innerHTML = langName;
+        const ul =document.querySelector(".Language");
+        ul.appendChild(li);
+    }
+    addLanguage("Python");
+    addLanguage("C++");
+//create method 2 optimized
+    function addOptiLanguage(langName){
+        const li = document.createElement('li');
+        li.appendChild(document.createTextNode(langName));
+        document.querySelector('.Language').appendChild(li);
+    }
+    addOptiLanguage("Java");
+    addOptiLanguage("Go");
+//edit method first method
+    const secondLang= document.querySelector("li:nth-child(2)");
+    //console.log(secondLang.innerHTML);
+    //edit 2nd method
+    //secondLang.innerHTML="Modified Language";
+    //edit 3rd method
+    const newli = document.createElement('li');
+    //console.log(newli);
+    newli.textContent= "php";
+    secondLang.replaceWith(newli);
+
+    //edit 4th method
+    const firstLang=document.querySelector("li:first-child");
+    firstLang.outerHTML = '<li> TypeScript</li>'
+
+    //remove
+    const removeLang = document.querySelector("li:last-child");
+    removeLang.remove();
+
+</script>
+</html>

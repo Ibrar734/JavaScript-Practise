@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Star Pattern</title>
+</head>
+<body>
+
+<h3>Star Pattern Output:</h3>
+<pre id="output"></pre>
+
+<script>
+    let result = "";
+    for (let i=0; i<=8; i++) {
+        let stars = "";
+
+        for (let j=0; j<i; j++) {
+            stars +="*";
+        }
+
+        result+= stars+ "\n";
+    }
+
+    document.getElementById("output").innerText = result;
+</script>
+
+</body>
+</html>
